@@ -1,13 +1,13 @@
 import express from "express";
+import { createMovie } from "../controllers/movie.controller.js";
 import { authMiddleWare } from "../middleware/auth.middleware.js";
 
 const router = express.Router();
 
 router.use(authMiddleWare);
 
-router.post("/", (req, res) => {
-  res.send({ httpMethod: "POST", message: "Movie created successfully" });
-});
+// Routes
+router.post("/", createMovie);
 
 router.get("/", (req, res) => {
   res.send({ httpMethod: "GET", message: "Movie fetched successfully" });
